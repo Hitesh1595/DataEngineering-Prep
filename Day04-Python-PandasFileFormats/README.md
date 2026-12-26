@@ -119,6 +119,28 @@ df = pd.DataFrame(data)
    ```
 5. Thought exercise, no code needed: you're ingesting a Kafka topic where the producer team plans to add a new optional field to events every few months, and old consumers must keep working without breaking. Which file format from the table above fits this requirement best, and why specifically (not just "because it's good")?
 
+## Solutions
+
+**1.** CSV 31,139 bytes, Parquet 17,650 bytes: Parquet is about 43% smaller. Parquet is **columnar**, binary and typed: same-type, repeating values sit together, so they encode and compress well. CSV is human-readable, stores every value as text, and doesn't preserve types.
+
+**2.** Total and average fare per vendor:
+```python
+df.groupby('vendor_id').agg(
+    total_fare=('fare_amount', 'sum'),
+    average_fare=('fare_amount', 'mean'),
+).reset_index()
+```
+
+**3.** Memory drops from **31.4 KB to 24.7 KB**. `category` stores each distinct value once, plus a small integer code per row (1 byte here instead of 8 for `int64`). The saving grows with row count, but only pays off for columns with few distinct values.
+
+**4.** Vectorized version:
+```python
+df['fare_with_tax'] = df['fare_amount'] * 1.1
+```
+Faster because it runs over the whole contiguous array in compiled C code, while `.apply()` calls a Python function once per value.
+
+**5.** **Avro.** Its schema is embedded with the data, and it supports schema evolution. An old consumer ignores the new field it doesn't know; a new consumer reading an old event without that field uses the field's default value. So the new field must be added **with a default**.
+
 ## Video (verified titles)
 - YouTube, **Corey Schafer** channel — playlist **"Pandas Tutorials"** (confirmed real, ~11 videos, well-known Python/pandas series) — good for the pandas mechanics themselves if any of section 2-3 felt unfamiliar
 - YouTube — talk title **"The Apache Spark File Format Ecosystem"** (Databricks/Spark Summit conference talk, ~29 min) — covers Parquet/ORC/Avro origins and tradeoffs in more depth than section 4 above
