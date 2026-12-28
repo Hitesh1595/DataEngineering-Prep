@@ -54,7 +54,7 @@ Every phase below bolts one more box onto this diagram. By the time you finish P
 | 02 | SQL — Query optimization, EXPLAIN plans, indexing (B-tree/hash/composite) | ✅ done |
 | 03 | SQL — Partitioning strategies (range/list/hash) + practice set | ✅ done |
 | 04 | Python for DE — Pandas/NumPy, file formats (Parquet/Avro/ORC/JSON/CSV) | ✅ done |
-| 05 | Python for DE — OOP patterns, clean/testable pipeline code | pending |
+| 05 | Python for DE — OOP patterns, clean/testable pipeline code | ✅ done |
 | 06 | Data Modeling — Star vs Snowflake, Fact/Dim tables, OLAP vs OLTP | pending |
 | 07 | Data Modeling — Slowly Changing Dimensions (SCD 1/2/3) | pending |
 | — | **Mock/Revision checkpoint 1** — SQL + modeling, timed | pending |
